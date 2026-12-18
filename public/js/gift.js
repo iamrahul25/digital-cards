@@ -110,10 +110,14 @@
     self:    { salute: 'Dear', signoff: 'With love, from me to me,', mem: 'My favourite moments', done: 'A year worth celebrating' },
   };
   let card, rel, order = [], cur = -1;
-  const id = location.pathname.split('/').filter(Boolean)[1] || new URLSearchParams(location.search).get('id') || 'demo';
+  const id = new URLSearchParams(location.search).get('id') || 'demo';
 
-  fetch('/api/cards/' + encodeURIComponent(id))
-    .then(r => (r.ok ? r.json() : Promise.reject()))
+  const packed = location.hash.startsWith('#c=') ? location.hash.slice(3) : '';
+  const load = packed ? CardLink.decode(packed)
+    : id === 'demo' ? Promise.resolve(window.DEMO_CARD)
+    : window.CARD_SERVER ? fetch('api/cards/' + encodeURIComponent(id)).then(r => (r.ok ? r.json() : Promise.reject()))
+    : Promise.reject();
+  load
     .then(data => { card = data; setup(); })
     .catch(() => show('s-missing'));
 

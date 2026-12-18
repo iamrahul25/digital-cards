@@ -323,6 +323,7 @@
   // ============================================================
   const photos = []; // {src, caption}
   const thumbs = $('#thumbs'), drop = $('#drop'), filesInput = $('#files');
+  if (!window.CARD_SERVER) drop.closest('.wiz-panel').querySelector('.wiz-sub').append(' Photos travel inside the link, so fewer photos look sharper.');
 
   async function compress(file) {
     const url = URL.createObjectURL(file);
@@ -407,7 +408,7 @@
     Sound.init();
     const anim = ceremony();
     try {
-      const req = fetch('/api/cards', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      const req = !window.CARD_SERVER ? CardLink.encode(body).then(code => ({ url: 'gift.html#c=' + code })) : fetch('api/cards', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
         .then(async res => { const data = await res.json(); if (!res.ok) throw new Error(data.error || 'Something went wrong'); return data; });
       const [data] = await Promise.all([req, anim]);
       wrapping.classList.remove('show');
@@ -421,14 +422,20 @@
   });
 
   function done(path, to) {
-    const url = location.origin + path;
+    const url = new URL(path, location.href).href;
     form.hidden = true; $('#aside').hidden = true;
     const r = $('#result'); r.hidden = false;
     $('#r-to').textContent = relation === 'self' ? 'yourself (or open it right now!)' : to;
     $('#link').value = url;
-    $('#stub-id').textContent = 'No. ' + path.split('/').pop().toUpperCase();
+    $('#stub-id').textContent = 'No. ' + path.slice(-8).toUpperCase();
     $('#open').href = path;
     $('#wa').href = 'https://wa.me/?text=' + encodeURIComponent(`I made you a little Christmas surprise… open it with sound on\n${url}`);
+    // Links that carry photos are too long for a wa.me address: copy the link, then paste it in the chat
+    $('#wa').onclick = null;
+    if ($('#wa').href.length > 6000) {
+      $('#wa').href = 'https://wa.me/?text=' + encodeURIComponent('I made you a little Christmas surprise… open it with sound on');
+      $('#wa').onclick = () => { navigator.clipboard.writeText(url).catch(() => {}); toast('Link copied. Paste it into the chat'); };
+    }
     if (navigator.share) {
       const ns = $('#native-share'); ns.hidden = false;
       ns.onclick = () => navigator.share({ title: 'A Christmas surprise for you', text: 'Open it with sound on', url }).catch(() => {});
