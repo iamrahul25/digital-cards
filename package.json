@@ -1,0 +1,8 @@
+{
+  "name": "christmas-surprise",
+  "version": "1.0.0",
+  "description": "Create an interactive Christmas surprise (snow globe, tree, gift unwrap, memories, letter, fireworks) and share it as a link.",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

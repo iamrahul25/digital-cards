@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0609" />
+  <title>A Christmas surprise for you</title>
+  <meta property="og:title" content="You have a Christmas surprise" />
+  <meta property="og:description" content="Someone special wrapped a little magic just for you. Tap to open." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='14' y='40' width='72' height='50' rx='8' fill='%23b3202f'/><rect x='8' y='28' width='84' height='18' rx='6' fill='%23c9303f'/><rect x='42' y='28' width='16' height='62' fill='%23e9c46a'/><path d='M50 28c-10 0-18-5-18-11s8-9 12-6 6 12 6 17c0-5 2-14 6-17s12-3 12 6-8 11-18 11z' fill='%23e9c46a'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Parisienne&family=Jost:wght@300;400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/gift.css" />
+</head>
+<body>
+  <!-- ===== Atmosphere ===== -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg-grad"></div>
+    <canvas id="bokeh"></canvas>
+    <div class="stars" id="stars"></div>
+    <div class="moon"></div>
+    <div class="hearth"></div>
+    <div class="vignette"></div>
+    <div class="grain"></div>
+  </div>
+  <canvas id="snow"></canvas>
+  <div class="sweep" id="sweep" aria-hidden="true"></div>
+
+  <button class="icon-btn" id="mute" aria-label="Toggle sound">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 9.5v5h3.2L12 18.5v-13L7.2 9.5H4z" fill="currentColor" stroke="none" opacity=".9"/>
+      <path class="wave" d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path class="wave" d="M18 6.8a7.3 7.3 0 0 1 0 10.4"/>
+      <path class="cross" d="M16 9.5l5 5M21 9.5l-5 5"/>
+    </svg>
+  </button>
+
+  <main id="stage">
+    <!-- Loading -->
+    <section class="scene active" id="s-loading">
+      <div class="loader"><div class="loader-art"><i data-icon="gift" data-sticker data-size="96" data-tilt="-8"></i><div class="ring"><i></i></div></div><p>Wrapping your surprise…</p></div>
+    </section>
+
+    <!-- Not found -->
+    <section class="scene" id="s-missing">
+      <div class="inner">
+        <div class="missing-art"><i data-icon="snowflake" data-sticker data-size="110" data-tilt="8"></i></div>
+        <p class="kicker"><span>Oh no</span></p>
+        <h2 class="title">This gift seems to have melted like a snowflake…</h2>
+        <p class="sub">The link may be wrong or expired.</p>
+        <a class="btn" href="/">Create a Christmas surprise</a>
+      </div>
+    </section>
+
+    <!-- 0 · Intro -->
+    <section class="scene" id="s-intro">
+      <div class="inner intro">
+        <div class="intro-ornament" aria-hidden="true">
+          <svg viewBox="0 0 140 240">
+            <defs>
+              <linearGradient id="ribG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9c46a" stop-opacity="0"/><stop offset=".6" stop-color="#e9c46a" stop-opacity=".8"/><stop offset="1" stop-color="#c9962c"/></linearGradient>
+              <radialGradient id="baubleG" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#ffd7d2"/><stop offset=".12" stop-color="#e35b60"/><stop offset=".5" stop-color="#9c1b2a"/><stop offset=".85" stop-color="#4b0a14"/><stop offset="1" stop-color="#2a050b"/></radialGradient>
+              <radialGradient id="baubleRim" cx=".5" cy=".5" r=".5"><stop offset=".78" stop-color="#fff" stop-opacity="0"/><stop offset=".93" stop-color="#ffb9a0" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity=".6"/></radialGradient>
+              <linearGradient id="capG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a5212"/><stop offset=".3" stop-color="#f3dfae"/><stop offset=".55" stop-color="#c9962c"/><stop offset="1" stop-color="#6b4710"/></linearGradient>
+              <linearGradient id="bandG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5f17"/><stop offset=".4" stop-color="#fff0c0"/><stop offset=".7" stop-color="#d9ac45"/><stop offset="1" stop-color="#7a5212"/></linearGradient>
+            </defs>
+            <path d="M70 0 V86" stroke="url(#ribG)" stroke-width="2"/>
+            <rect x="60" y="84" width="20" height="14" rx="3" fill="url(#capG)"/>
+            <path d="M64 84 q6 -10 12 0" fill="none" stroke="#c9962c" stroke-width="2"/>
+            <circle cx="70" cy="150" r="54" fill="url(#baubleG)"/>
+            <path d="M18 150 a52 52 0 0 0 104 0" fill="#000" opacity=".18"/>
+            <path d="M20 146 Q70 128 120 146 Q70 168 20 146Z" fill="url(#bandG)" opacity=".92"/>
+            <path d="M20 146 Q70 128 120 146" fill="none" stroke="#fff6dd" stroke-width=".8" opacity=".6"/>
+            <circle cx="70" cy="150" r="54" fill="url(#baubleRim)"/>
+            <ellipse cx="50" cy="118" rx="16" ry="9" transform="rotate(-35 50 118)" fill="#fff" opacity=".55"/>
+            <ellipse cx="92" cy="178" rx="8" ry="4" transform="rotate(-35 92 178)" fill="#fff" opacity=".22"/>
+          </svg>
+        </div>
+        <p class="kicker fade-up" style="--i:0"><span>Psst… a surprise is waiting</span></p>
+        <h1 class="hello fade-up" style="--i:1">Hey <span class="script gold-text" data-bind="to"></span></h1>
+        <p class="sub fade-up" style="--i:2"><b data-bind="from"></b> wrapped a little Christmas magic, just for you.</p>
+        <p class="sub small fade-up" style="--i:3"><i data-icon="sound"></i> Turn your sound on for the full experience</p>
+        <button class="btn magnetic fade-up" style="--i:4" id="start"><i data-icon="gift"></i><span>Open my surprise</span></button>
+      </div>
+    </section>
+
+    <!-- 1 · Snow globe -->
+    <section class="scene" id="s-globe">
+      <div class="inner">
+        <p class="kicker"><span>Chapter one · A little magic</span></p>
+        <h2 class="title" id="globe-title">Shake the snow globe</h2>
+        <div class="globe-wrap" id="globe">
+          <div class="globe-halo"></div>
+          <div class="globe">
+            <div class="globe-sky"></div>
+            <svg class="globe-village" viewBox="0 0 240 240" aria-hidden="true">
+              <defs>
+                <radialGradient id="gWin" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#fff7d6"/><stop offset=".55" stop-color="#ffc86b"/><stop offset="1" stop-color="#e58a2a"/></radialGradient>
+                <radialGradient id="gWinGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb347" stop-opacity=".55"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+                <radialGradient id="gLampGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd79a" stop-opacity=".75"/><stop offset=".5" stop-color="#ffb347" stop-opacity=".2"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+                <linearGradient id="gSnow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e8eef8"/><stop offset="1" stop-color="#b9c6dd"/></linearGradient>
+                <linearGradient id="gSnowFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9e3f2"/><stop offset="1" stop-color="#9eb0cf"/></linearGradient>
+                <linearGradient id="gPine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b6b4a"/><stop offset=".55" stop-color="#143f2d"/><stop offset="1" stop-color="#0a2a1d"/></linearGradient>
+                <linearGradient id="gPineFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c4a3a"/><stop offset="1" stop-color="#0d2a22"/></linearGradient>
+                <linearGradient id="gLog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5634"/><stop offset=".5" stop-color="#5e3620"/><stop offset="1" stop-color="#3c2113"/></linearGradient>
+                <linearGradient id="gLogSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b3620"/><stop offset="1" stop-color="#2b170c"/></linearGradient>
+                <linearGradient id="gRoof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b2a24"/><stop offset="1" stop-color="#2a1511"/></linearGradient>
+                <linearGradient id="gHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f7fa3" stop-opacity=".9"/><stop offset="1" stop-color="#3d4766" stop-opacity=".9"/></linearGradient>
+                <filter id="gBlur"><feGaussianBlur stdDeviation="1.2"/></filter>
+                <filter id="gBlurS"><feGaussianBlur stdDeviation=".5"/></filter>
+                <filter id="gSmoke"><feGaussianBlur stdDeviation="1.6"/></filter>
+                <clipPath id="gClip"><circle cx="120" cy="120" r="120"/></clipPath>
+              </defs>
+              <g clip-path="url(#gClip)">
+                <!-- distant hills -->
+                <ellipse cx="60" cy="172" rx="110" ry="30" fill="url(#gHill)" filter="url(#gBlur)"/>
+                <ellipse cx="200" cy="176" rx="100" ry="26" fill="url(#gHill)" filter="url(#gBlur)"/>
+                <!-- far tree line (out of focus) -->
+                <g filter="url(#gBlur)" opacity=".85">
+                  <path d="M10 170 l9 -22 l9 22z M26 168 l10 -30 l10 30z M44 171 l8 -20 l8 20z M186 168 l10 -28 l10 28z M206 170 l9 -24 l9 24z M224 172 l8 -18 l8 18z" fill="url(#gPineFar)"/>
+                </g>
+                <!-- back snow -->
+                <ellipse cx="120" cy="190" rx="150" ry="34" fill="url(#gSnowFar)"/>
+                <!-- lamp glow (behind) -->
+                <circle cx="62" cy="128" r="30" fill="url(#gLampGlow)" class="g-flick2"/>
+                <!-- ==== cabin ==== -->
+                <g transform="translate(96 108)">
+                  <!-- window glow haloes -->
+                  <circle cx="16" cy="44" r="22" fill="url(#gWinGlow)" class="g-flick"/>
+                  <circle cx="56" cy="44" r="22" fill="url(#gWinGlow)" class="g-flick2"/>
+                  <!-- side wall -->
+                  <path d="M70 26 l14 -8 v44 l-14 6z" fill="url(#gLogSide)"/>
+                  <!-- front wall logs -->
+                  <rect x="0" y="26" width="70" height="42" fill="url(#gLog)"/>
+                  <g stroke="#2a150a" stroke-width="1" opacity=".55"><path d="M0 33h70M0 40h70M0 47h70M0 54h70M0 61h70"/></g>
+                  <g stroke="#b47b4e" stroke-width=".6" opacity=".35"><path d="M0 31h70M0 38h70M0 45h70M0 52h70M0 59h70"/></g>
+                  <!-- chimney -->
+                  <rect x="50" y="0" width="9" height="20" fill="#4a2b23"/><rect x="48.5" y="-2" width="12" height="4" rx="1" fill="#eef3fb"/>
+                  <!-- roof -->
+                  <path d="M-8 28 L35 -4 L78 28 Z" fill="url(#gRoof)"/>
+                  <path d="M78 28 L92 20 L49 -12 L35 -4Z" fill="#1d0f0c"/>
+                  <!-- roof snow -->
+                  <path d="M-9 29 Q-4 22 2 25 Q12 10 20 14 Q28 -2 35 -6 Q42 -2 50 12 Q58 10 66 22 Q72 20 79 29 Q74 31 68 27 Q60 30 54 20 Q46 8 35 4 Q25 10 18 22 Q10 30 2 28 Q-4 32 -9 29Z" fill="url(#gSnow)"/>
+                  <path d="M35 -6 Q42 -2 50 12 Q58 10 66 22 Q72 20 79 29" fill="none" stroke="#fff" stroke-width="1.2" opacity=".8"/>
+                  <!-- windows -->
+                  <rect x="8" y="36" width="16" height="16" rx="1" fill="url(#gWin)" class="g-win"/>
+                  <rect x="48" y="36" width="16" height="16" rx="1" fill="url(#gWin)" class="g-win2"/>
+                  <g stroke="#3c2113" stroke-width="1.4"><path d="M16 36v16M8 44h16M56 36v16M48 44h16"/></g>
+                  <g stroke="#f3e0c0" stroke-width="1.6" opacity=".9"><rect x="7.2" y="35.2" width="17.6" height="17.6" rx="1" fill="none"/><rect x="47.2" y="35.2" width="17.6" height="17.6" rx="1" fill="none"/></g>
+                  <!-- window sill snow -->
+                  <rect x="6" y="52.5" width="20" height="2.4" rx="1" fill="#f6f9ff"/><rect x="46" y="52.5" width="20" height="2.4" rx="1" fill="#f6f9ff"/>
+                  <!-- door -->
+                  <rect x="30" y="46" width="12" height="22" rx="1.5" fill="#2b170c"/><rect x="31" y="47" width="10" height="20" rx="1" fill="#3f2414"/>
+                  <circle cx="39.5" cy="58" r=".9" fill="#ffd98a"/>
+                  <!-- wreath -->
+                  <circle cx="36" cy="52" r="3.4" fill="none" stroke="#1f6b4e" stroke-width="2"/><circle cx="36" cy="48.8" r=".9" fill="#c62b3a"/>
+                  <!-- roof-edge lights -->
+                  <g class="g-lights">
+                    <circle cx="-2" cy="26" r="1.1" fill="#ffd27a"/><circle cx="8" cy="18" r="1.1" fill="#ff6b6b"/><circle cx="18" cy="11" r="1.1" fill="#ffd27a"/><circle cx="28" cy="4" r="1.1" fill="#9fd4ff"/>
+                    <circle cx="44" cy="4" r="1.1" fill="#ffd27a"/><circle cx="54" cy="11" r="1.1" fill="#ff6b6b"/><circle cx="64" cy="18" r="1.1" fill="#ffd27a"/><circle cx="74" cy="26" r="1.1" fill="#9fd4ff"/>
+                  </g>
+                  <!-- smoke -->
+                  <g class="g-smoke" filter="url(#gSmoke)" fill="#e7e2dd">
+                    <circle class="s1" cx="54" cy="-6" r="3"/><circle class="s2" cx="56" cy="-14" r="4"/><circle class="s3" cx="53" cy="-24" r="5"/>
+                  </g>
+                </g>
+                <!-- lamp post -->
+                <g transform="translate(60 120)">
+                  <rect x="-1" y="6" width="2" height="52" fill="#1a1412"/>
+                  <path d="M-5 6 h10 l-2 -8 h-6z" fill="#1a1412"/><rect x="-3.4" y="-1.5" width="6.8" height="5" fill="#ffd98a" class="g-flick"/>
+                  <rect x="-5" y="-3.5" width="10" height="2" rx="1" fill="#f3f6fb"/>
+                  <ellipse cx="0" cy="58" rx="4" ry="1.4" fill="#000" opacity=".3"/>
+                </g>
+                <!-- pines -->
+                <g transform="translate(36 96)">
+                  <path d="M0 -4 l-14 30 l8 -2 l-16 30 l10 -3 l-18 34 h60 l-18 -34 l10 3 l-16 -30 l8 2z" fill="url(#gPine)"/>
+                  <path d="M0 -4 l-14 30 l8 -2 l-4 8 Q0 20 4 32 l-4 -8 l8 2z" fill="#fff" opacity=".82"/>
+                  <path d="M-22 54 l10 -3 l-4 8 Q0 48 4 59 l-4 -8 l10 3 l-6 10 Q0 55 -6 64 z" fill="#f3f7ff" opacity=".78"/>
+                  <path d="M-30 85 h60 l-6 -10 Q0 68 -6 75z" fill="#fff" opacity=".7"/>
+                  <rect x="-3" y="85" width="6" height="8" fill="#3b2113"/>
+                </g>
+                <g transform="translate(200 104)">
+                  <path d="M0 -2 l-11 24 l6 -2 l-13 24 l8 -2 l-15 28 h50 l-15 -28 l8 2 l-13 -24 l6 2z" fill="url(#gPine)"/>
+                  <path d="M0 -2 l-11 24 l6 -2 l-3 6 Q0 18 3 26 l-3 -6 l6 2z" fill="#fff" opacity=".8"/>
+                  <path d="M-18 44 l8 -2 l-3 6 Q0 40 3 48 l-3 -6 l8 2 l-5 8 Q0 44 -5 52z" fill="#f3f7ff" opacity=".75"/>
+                  <rect x="-2.5" y="72" width="5" height="7" fill="#3b2113"/>
+                </g>
+                <!-- front snow -->
+                <ellipse cx="120" cy="206" rx="140" ry="30" fill="url(#gSnow)"/>
+                <ellipse cx="60" cy="212" rx="80" ry="20" fill="#fff"/>
+                <ellipse cx="190" cy="214" rx="80" ry="18" fill="#f6f9ff"/>
+                <!-- path -->
+                <path d="M126 176 Q118 192 132 212" fill="none" stroke="#c7d2e6" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+                <!-- snowman -->
+                <g transform="translate(168 170)">
+                  <ellipse cx="0" cy="18" rx="9" ry="2.6" fill="#000" opacity=".16"/>
+                  <circle cx="0" cy="11" r="7.5" fill="#fff"/><circle cx="0" cy="11" r="7.5" fill="url(#gSnow)" opacity=".5"/>
+                  <circle cx="0" cy="0" r="5.2" fill="#fff"/>
+                  <circle cx="-1.8" cy="-1" r=".8" fill="#222"/><circle cx="1.8" cy="-1" r=".8" fill="#222"/>
+                  <path d="M0 .6 l4 .9 l-4 1z" fill="#f08a2a"/>
+                  <path d="M-5 3.5 q5 3 10 0 l0 2.4 q-5 3 -10 0z" fill="#b3202f"/>
+                  <circle cx="0" cy="8" r=".8" fill="#222"/><circle cx="0" cy="11.5" r=".8" fill="#222"/>
+                </g>
+                <!-- window light on snow -->
+                <ellipse cx="112" cy="178" rx="16" ry="5" fill="#ffb347" opacity=".16" class="g-flick" filter="url(#gBlur)"/>
+                <ellipse cx="152" cy="178" rx="16" ry="5" fill="#ffb347" opacity=".16" class="g-flick2" filter="url(#gBlur)"/>
+              </g>
+            </svg>
+            <canvas id="globe-snow"></canvas>
+            <div class="globe-fog"></div>
+            <div class="globe-msg" id="globe-msg"><span class="script" data-bind="to"></span></div>
+            <div class="globe-glass"></div>
+            <div class="globe-spec"></div>
+          </div>
+          <svg class="globe-base" viewBox="0 0 320 140" aria-hidden="true">
+            <defs>
+              <linearGradient id="brass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5e3d0c"/><stop offset=".18" stop-color="#c9962c"/><stop offset=".38" stop-color="#fff0c0"/><stop offset=".55" stop-color="#d9ac45"/><stop offset=".8" stop-color="#8a5f17"/><stop offset="1" stop-color="#4a2f08"/></linearGradient>
+              <linearGradient id="brassV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0c0"/><stop offset=".5" stop-color="#c9962c"/><stop offset="1" stop-color="#6b4710"/></linearGradient>
+              <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a1208"/><stop offset=".2" stop-color="#5a2e16"/><stop offset=".42" stop-color="#8a4b25"/><stop offset=".55" stop-color="#6e3a1b"/><stop offset=".8" stop-color="#4a2410"/><stop offset="1" stop-color="#1e0c05"/></linearGradient>
+              <linearGradient id="woodGloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".25" stop-color="#fff" stop-opacity=".04"/><stop offset=".8" stop-color="#000" stop-opacity=".15"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+              <pattern id="grain" width="320" height="14" patternUnits="userSpaceOnUse">
+                <path d="M0 3 Q80 1 160 4 T320 3 M0 9 Q60 12 140 8 T320 10" fill="none" stroke="#000" stroke-width=".8" opacity=".22"/>
+                <path d="M0 6 Q100 4 200 7 T320 6" fill="none" stroke="#ffd9a8" stroke-width=".5" opacity=".12"/>
+              </pattern>
+              <filter id="baseShadow" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+            </defs>
+            <ellipse cx="160" cy="124" rx="150" ry="14" fill="#000" opacity=".55" filter="url(#baseShadow)"/>
+            <!-- wood body -->
+            <path d="M44 30 Q40 32 38 42 L24 108 Q22 118 34 119 L286 119 Q298 118 296 108 L282 42 Q280 32 276 30 Z" fill="url(#wood)"/>
+            <path d="M44 30 Q40 32 38 42 L24 108 Q22 118 34 119 L286 119 Q298 118 296 108 L282 42 Q280 32 276 30 Z" fill="url(#grain)"/>
+            <path d="M44 30 Q40 32 38 42 L24 108 Q22 118 34 119 L286 119 Q298 118 296 108 L282 42 Q280 32 276 30 Z" fill="url(#woodGloss)"/>
+            <!-- bottom brass trim -->
+            <path d="M22 112 L298 112 Q302 112 302 116 L302 126 Q302 130 298 130 L22 130 Q18 130 18 126 L18 116 Q18 112 22 112Z" fill="url(#brass)"/>
+            <path d="M22 112 L298 112 Q302 112 302 116 L302 118 L18 118 L18 116 Q18 112 22 112Z" fill="#fff6dd" opacity=".45"/>
+            <!-- brass collar (globe sits in it) -->
+            <ellipse cx="160" cy="30" rx="124" ry="17" fill="url(#brass)"/>
+            <ellipse cx="160" cy="28" rx="118" ry="13" fill="url(#brassV)"/>
+            <ellipse cx="160" cy="28" rx="112" ry="10" fill="#1b0d08"/>
+            <path d="M48 30 A112 10 0 0 0 272 30" fill="none" stroke="#fff6dd" stroke-width="1" opacity=".35"/>
+            <!-- name plate -->
+            <rect x="92" y="60" width="136" height="36" rx="4" fill="url(#brass)"/>
+            <rect x="94.5" y="62.5" width="131" height="31" rx="3" fill="none" stroke="#5e3d0c" stroke-width="1" opacity=".8"/>
+            <rect x="96" y="64" width="128" height="28" rx="2.5" fill="none" stroke="#fff3cf" stroke-width=".8" opacity=".55"/>
+            <circle cx="100" cy="68" r="1.6" fill="#5e3d0c"/><circle cx="220" cy="68" r="1.6" fill="#5e3d0c"/><circle cx="100" cy="88" r="1.6" fill="#5e3d0c"/><circle cx="220" cy="88" r="1.6" fill="#5e3d0c"/>
+            <text class="plate-shadow" x="160" y="83" text-anchor="middle">•</text>
+            <text class="plate-text" id="plate-text" x="160" y="83" text-anchor="middle" data-bind="to"></text>
+          </svg>
+        </div>
+        <p class="hint" id="globe-hint"><span id="globe-hint-text">Tap or drag the globe to shake it</span> <b id="globe-count"></b></p>
+        <p class="reveal-line" id="globe-line" data-bind="headline"></p>
+        <button class="btn next" data-next><span>Continue</span><i data-icon="arrow"></i></button>
+      </div>
+    </section>
+
+    <!-- 2 · Tree -->
+    <section class="scene" id="s-tree">
+      <div class="inner">
+        <p class="kicker"><span>Chapter two · Light it up</span></p>
+        <h2 class="title" id="tree-title">Tap the star to light the tree</h2>
+        <div class="tree-wrap" id="tree-wrap">
+          <div class="tree-glow"></div>
+          <div class="tree-floor"></div>
+          <svg id="tree" viewBox="0 0 320 450" aria-label="Christmas tree"></svg>
+          <div class="note-pop" id="note-pop">
+            <button class="note-x" aria-label="Close">×</button>
+            <i class="note-pin"></i>
+            <p></p>
+          </div>
+        </div>
+        <p class="hint" id="tree-hint"><span class="hint-ico"><i data-icon="star"></i></span>The star is waiting for you</p>
+        <button class="btn next" data-next><i data-icon="gift"></i><span>Look under the tree</span></button>
+      </div>
+    </section>
+
+    <!-- 3 · Gift -->
+    <section class="scene" id="s-gift">
+      <div class="inner">
+        <p class="kicker"><span>Chapter three · Unwrap</span></p>
+        <h2 class="title" id="gift-title">A present, just for you</h2>
+        <div class="gift-wrap" id="gift-wrap">
+          <div class="rays"></div>
+          <div class="bloom"></div>
+          <div class="beam"></div>
+          <div class="gift-stage">
+            <div class="gift" id="gift" role="button" aria-label="Unwrap gift" tabindex="0">
+              <div class="gift-3d">
+                <div class="box3d">
+                  <div class="face back"></div>
+                  <div class="face left"></div>
+                  <div class="face bottom"></div>
+                  <div class="face inside"></div>
+                  <div class="face right"><i class="rib v"></i></div>
+                  <div class="face front"><i class="rib v"></i>
+                    <div class="tag"><svg class="twine" viewBox="0 0 60 40"><path d="M30 2 Q18 10 10 30" fill="none" stroke="#b89b6a" stroke-width="1.6" stroke-linecap="round"/><path d="M30 2 Q20 12 11 29" fill="none" stroke="#e8d7b0" stroke-width=".6" stroke-linecap="round"/></svg><div class="tag-card"><i class="hole"></i><small>To</small><span data-bind="to"></span></div></div>
+                  </div>
+                </div>
+                <div class="lid3d">
+                  <div class="face back"></div>
+                  <div class="face left"></div>
+                  <div class="face right"><i class="rib v"></i><i class="seam"></i></div>
+                  <div class="face front"><i class="rib v"></i><i class="seam"></i></div>
+                  <div class="face top"><i class="rib v"></i><i class="rib h"></i></div>
+                  <div class="bow-holder">
+                    <svg class="bow" viewBox="0 0 200 120" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="bowA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".35" stop-color="#e9c46a"/><stop offset=".7" stop-color="#b8862b"/><stop offset="1" stop-color="#7a5212"/></linearGradient>
+                        <linearGradient id="bowB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".35" stop-color="#e9c46a"/><stop offset=".7" stop-color="#b8862b"/><stop offset="1" stop-color="#7a5212"/></linearGradient>
+                        <linearGradient id="bowK" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".5" stop-color="#d9ac45"/><stop offset="1" stop-color="#7a5212"/></linearGradient>
+                        <linearGradient id="bowTail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9ac45"/><stop offset=".5" stop-color="#e9c46a"/><stop offset="1" stop-color="#8a5f17"/></linearGradient>
+                        <filter id="bowShadow" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000" flood-opacity=".45"/></filter>
+                      </defs>
+                      <g filter="url(#bowShadow)">
+                        <path d="M100 78 L72 118 L84 118 L100 96 L116 118 L128 118Z" fill="url(#bowTail)"/>
+                        <path d="M100 74 C60 108 6 96 12 58 C17 26 60 30 100 70Z" fill="url(#bowA)"/>
+                        <path d="M100 74 C140 108 194 96 188 58 C183 26 140 30 100 70Z" fill="url(#bowB)"/>
+                        <path d="M24 60 C40 44 70 52 96 70" fill="none" stroke="#fff6dd" stroke-width="2" opacity=".55"/>
+                        <path d="M176 60 C160 44 130 52 104 70" fill="none" stroke="#fff6dd" stroke-width="2" opacity=".55"/>
+                        <path d="M100 74 C70 90 40 94 24 82 C44 96 78 92 100 78Z" fill="#5e3d0c" opacity=".35"/>
+                        <path d="M100 74 C130 90 160 94 176 82 C156 96 122 92 100 78Z" fill="#5e3d0c" opacity=".35"/>
+                        <path d="M100 48 C80 40 72 52 76 66 C70 54 84 44 100 56 C116 44 130 54 124 66 C128 52 120 40 100 48Z" fill="url(#bowK)" opacity=".9"/>
+                        <ellipse cx="100" cy="72" rx="15" ry="13" fill="url(#bowK)"/>
+                        <path d="M88 66 q12 -6 24 0" fill="none" stroke="#fff6dd" stroke-width="2" opacity=".6"/>
+                      </g>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="gift-shadow"></div>
+          </div>
+        </div>
+        <p class="hint" id="gift-hint">Tap the gift to unwrap it</p>
+        <button class="btn next" data-next><span>See what's inside</span><i data-icon="arrow"></i></button>
+      </div>
+    </section>
+
+    <!-- 4 · Memories -->
+    <section class="scene" id="s-memories">
+      <div class="inner">
+        <p class="kicker"><span>Inside the box…</span></p>
+        <h2 class="title" id="mem-title">Memories worth keeping</h2>
+        <div class="stack" id="stack"></div>
+        <div class="wall" id="wall"></div>
+        <p class="hint" id="mem-hint">Swipe or tap the photo · <b id="mem-count"></b></p>
+        <button class="btn next" data-next><i data-icon="envelope"></i><span>There's a letter for you</span></button>
+      </div>
+    </section>
+
+    <!-- 5 · Letter -->
+    <section class="scene" id="s-letter">
+      <div class="inner">
+        <p class="kicker"><span>Chapter four · Words from the heart</span></p>
+        <h2 class="title">You've got a letter</h2>
+        <div class="envelope" id="envelope">
+          <div class="env-shadow"></div>
+          <div class="env-back"></div>
+          <div class="env-liner"></div>
+          <div class="env-letter"><span class="script" data-bind="to"></span><i></i><i></i><i></i></div>
+          <div class="env-front"></div>
+          <div class="env-flap"><div class="flap-face"></div><div class="flap-inner"></div></div>
+          <button class="seal" id="seal" aria-label="Open the letter">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <defs>
+                <radialGradient id="waxG" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#e0505c"/><stop offset=".45" stop-color="#a51c2c"/><stop offset=".85" stop-color="#6e0d18"/><stop offset="1" stop-color="#4a0810"/></radialGradient>
+                <filter id="waxF" x="-20%" y="-20%" width="140%" height="140%">
+                  <feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="5" result="n"/>
+                  <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+                  <feGaussianBlur in="d" stdDeviation="1.6" result="b"/>
+                  <feSpecularLighting in="b" surfaceScale="6" specularConstant=".45" specularExponent="34" lighting-color="#ffd9c8" result="s"><fePointLight x="28" y="18" z="70"/></feSpecularLighting>
+                  <feComposite in="s" in2="d" operator="in" result="s2"/>
+                  <feComposite in="d" in2="s2" operator="arithmetic" k1="0" k2="1" k3="1" k4="0"/>
+                </filter>
+                <filter id="waxEm" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur in="SourceAlpha" stdDeviation="1.2" result="b"/>
+                  <feSpecularLighting in="b" surfaceScale="4" specularConstant=".6" specularExponent="20" lighting-color="#ffd9c0" result="s"><fePointLight x="30" y="20" z="80"/></feSpecularLighting>
+                  <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+                  <feComposite in="SourceGraphic" in2="s2" operator="arithmetic" k1="0" k2="1" k3="1" k4="0"/>
+                </filter>
+              </defs>
+              <path filter="url(#waxF)" fill="url(#waxG)" d="M50 6 C62 4 70 12 80 16 C92 22 96 36 92 48 C90 58 96 66 90 76 C84 88 70 92 58 94 C46 96 34 92 24 84 C14 76 6 66 8 52 C10 40 6 28 16 18 C26 8 38 8 50 6Z"/>
+              <circle cx="50" cy="50" r="30" fill="none" stroke="#5a0b14" stroke-width="2.5" opacity=".6"/>
+              <circle cx="50" cy="50" r="30" fill="none" stroke="#f08a92" stroke-width=".8" opacity=".35" transform="translate(0 -1)"/>
+              <path id="seal-heart" filter="url(#waxEm)" fill="#7e1522" d="M50 68S33 57.5 31 46c-1-6.5 3.5-12 9.5-12 4 0 7 2.5 9.5 6 2.5-3.5 5.5-6 9.5-6 6 0 10.5 5.5 9.5 12-2 11.5-19 22-19 22z"/>
+              <text id="seal-letter" filter="url(#waxEm)" x="50" y="62" text-anchor="middle"></text>
+            </svg>
+          </button>
+        </div>
+        <p class="hint" id="letter-hint">Tap the wax seal to open</p>
+      </div>
+      <div class="paper-overlay" id="paper-overlay">
+        <article class="paper" id="paper">
+          <svg class="holly tl" viewBox="0 0 80 80" aria-hidden="true"><path d="M8 40 C8 24 24 10 40 10 C32 20 30 30 36 40 C28 36 16 38 8 40Z M40 10 C56 10 72 24 72 40 C62 32 52 30 40 36 C44 26 44 18 40 10Z" fill="#1f6b4e"/><path d="M8 40 C8 24 24 10 40 10" fill="none" stroke="#8fd3a0" stroke-width="1" opacity=".6"/><circle cx="38" cy="42" r="4" fill="#b3202f"/><circle cx="46" cy="38" r="3.5" fill="#c62b3a"/><circle cx="42" cy="48" r="3.2" fill="#8d1424"/><circle cx="37" cy="40.5" r="1.1" fill="#fff" opacity=".6"/><circle cx="45" cy="36.6" r="1" fill="#fff" opacity=".6"/></svg>
+          <p class="salute" id="salute"></p>
+          <div class="letter-text" id="letter-text"></div>
+          <p class="sign"><span id="signoff"></span><br /><b class="script" data-bind="from"></b></p>
+          <button class="btn red next" data-next><i data-icon="sparkle"></i><span>One last thing</span></button>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6 · Finale -->
+    <section class="scene" id="s-finale">
+      <div class="floaters" id="floaters"></div>
+      <div class="inner finale">
+        <p class="kicker"><span>From <b data-bind="from"></b>, with love</span></p>
+        <h1 class="merry script gold-text">Merry Christmas</h1>
+        <div class="divider" aria-hidden="true"><i></i><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2 L14.4 9.6 L22 12 L14.4 14.4 L12 22 L9.6 14.4 L2 12 L9.6 9.6Z" fill="#e9c46a"/></svg><i></i></div>
+        <h2 class="to-name" id="to-name"><span data-bind="to"></span></h2>
+        <p class="finale-msg" data-bind="finale"></p>
+        <div class="actions">
+          <button class="btn ghost" id="replay"><i data-icon="replay"></i><span>Replay</span></button>
+          <button class="btn ghost" id="more-fw"><i data-icon="firework"></i><span>More fireworks</span></button>
+          <a class="btn" href="/"><i data-icon="gift"></i><span>Make one for someone</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="progress" id="progress" aria-hidden="true"></nav>
+  <canvas id="fx"></canvas>
+
+  <script src="/js/audio.js"></script>
+  <script src="/js/icons.js"></script>
+  <script src="/js/fx.js"></script>
+  <script src="/js/gift.js"></script>
+</body>
+</html>

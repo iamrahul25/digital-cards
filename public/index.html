@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a0b12" />
+  <title>Christmas Surprise — wrap a little magic for someone you love</title>
+  <meta name="description" content="Create a magical, interactive Christmas surprise: shake a snow globe, light the tree, unwrap a gift, relive memories and read a heartfelt letter." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='12' y='26' width='40' height='30' rx='3' fill='%238a1d33'/%3E%3Crect x='9' y='18' width='46' height='11' rx='2' fill='%23b02a3c'/%3E%3Crect x='28' y='18' width='8' height='38' fill='%23e9b94b'/%3E%3Crect x='9' y='22' width='46' height='4' fill='%23e9b94b'/%3E%3Cpath d='M32 18c-6-10-16-8-14-2s10 3 14 2zm0 0c6-10 16-8 14-2s-10 3-14 2z' fill='none' stroke='%23e9b94b' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='18' r='3' fill='%23fff2c4'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Great+Vibes&family=Jost:wght@300;400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/common.css" />
+  <link rel="stylesheet" href="/css/create.css" />
+</head>
+<body class="cz">
+  <!-- Atmosphere -->
+  <div class="cz-bg" aria-hidden="true">
+    <div class="cz-bg-glow"></div>
+    <canvas id="bokeh"></canvas>
+    <canvas id="snow"></canvas>
+    <canvas id="nearsnow"></canvas>
+    <div class="cz-vignette"></div>
+    <div class="cz-grain"></div>
+  </div>
+
+  <!-- SVG symbol library -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2c4"/><stop offset=".45" stop-color="#e9b94b"/><stop offset="1" stop-color="#a86f14"/></linearGradient>
+      <linearGradient id="gRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8384a"/><stop offset="1" stop-color="#6e0e1f"/></linearGradient>
+      <linearGradient id="gPine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8a5a"/><stop offset="1" stop-color="#0f3f2a"/></linearGradient>
+      <linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#9ec8ff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient>
+      <linearGradient id="gCream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#eadfca"/></linearGradient>
+      <filter id="sticker" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="2.6" result="d"/><feFlood flood-color="#fffaf0" result="c"/><feComposite in="c" in2="d" operator="in" result="border"/><feGaussianBlur in="d" stdDeviation="2.2" result="b"/><feOffset in="b" dy="4" result="bo"/><feFlood flood-color="#000" flood-opacity=".45" result="sc"/><feComposite in="sc" in2="bo" operator="in" result="shadow"/><feMerge><feMergeNode in="shadow"/><feMergeNode in="border"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <radialGradient id="gWarm" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe3a0"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+
+      <symbol id="i-globe" viewBox="0 0 64 64" overflow="visible">
+        
+        <path d="M14 50h36l-3 8H17z" fill="url(#gRed)"/><rect x="12" y="46" width="40" height="6" rx="2" fill="url(#gGold)"/>
+        <circle cx="32" cy="29" r="20" fill="#2b4a7a" opacity=".75"/>
+        <path d="M32 14l-9 15h5l-7 10h22l-7-10h5z" fill="url(#gPine)"/><rect x="30" y="39" width="4" height="5" fill="#5a3a1a"/>
+        <circle cx="32" cy="12" r="1.6" fill="#ffe08a"/>
+        <g fill="#fff" opacity=".9"><circle cx="20" cy="24" r="1.2"/><circle cx="43" cy="20" r="1"/><circle cx="24" cy="36" r=".9"/><circle cx="41" cy="33" r="1.3"/><circle cx="36" cy="22" r=".8"/><circle cx="18" cy="31" r=".8"/></g>
+        <path d="M14 40a20 20 0 0 1 36 0" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1"/>
+        <circle cx="32" cy="29" r="20" fill="url(#gGlass)"/>
+        <path d="M20 18a14 14 0 0 1 10-6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".8"/>
+      </symbol>
+      <symbol id="i-tree" viewBox="0 0 64 64" overflow="visible">
+        
+        <rect x="28" y="48" width="8" height="8" rx="1" fill="#5a3a1a"/>
+        <path d="M32 8l-10 15h6l-10 13h8L14 50h36L38 36h8L36 23h6z" fill="url(#gPine)"/>
+        <path d="M32 8l-10 15h6l-10 13h8L14 50h18z" fill="#000" opacity=".12"/>
+        <g><circle cx="26" cy="29" r="1.8" fill="#ffd166"/><circle cx="38" cy="36" r="1.8" fill="#ff6b6b"/><circle cx="24" cy="44" r="1.8" fill="#8ecae6"/><circle cx="40" cy="46" r="1.8" fill="#ffd166"/><circle cx="33" cy="22" r="1.5" fill="#ff8fab"/><circle cx="31" cy="39" r="1.5" fill="#ffd166"/></g>
+        <path d="M32 2l2 4.5 5 .5-3.8 3.3 1.2 4.9L32 12.6l-4.4 2.6 1.2-4.9L25 7l5-.5z" fill="url(#gGold)"/>
+      </symbol>
+      <symbol id="i-gift" viewBox="0 0 64 64" overflow="visible">
+        
+        <rect x="12" y="26" width="40" height="30" rx="2" fill="url(#gRed)"/>
+        <rect x="9" y="18" width="46" height="11" rx="2" fill="#b02a3c"/>
+        <rect x="28" y="18" width="8" height="38" fill="url(#gGold)"/><rect x="9" y="22" width="46" height="4" fill="url(#gGold)" opacity=".9"/>
+        <path d="M32 18c-6-10-16-8-14-2s10 3 14 2zm0 0c6-10 16-8 14-2s-10 3-14 2z" fill="none" stroke="#e9b94b" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="32" cy="18" r="3" fill="#fff2c4"/>
+      </symbol>
+      <symbol id="i-photo" viewBox="0 0 64 64" overflow="visible">
+        <g transform="rotate(-8 32 32)"><rect x="14" y="10" width="36" height="44" rx="1.5" fill="url(#gCream)"/><rect x="18" y="14" width="28" height="28" fill="#2b4a7a"/><path d="M18 42l9-11 7 8 4-4 8 7z" fill="#2f8a5a"/><circle cx="39" cy="21" r="3" fill="#ffe08a"/></g>
+        <g transform="rotate(6 32 32)"><rect x="24" y="16" width="30" height="36" rx="1.5" fill="url(#gCream)" opacity=".9"/><rect x="27" y="19" width="24" height="22" fill="#c8384a" opacity=".85"/></g>
+        <rect x="28" y="6" width="12" height="5" rx="1" fill="#fff" opacity=".55" transform="rotate(-8 32 32)"/>
+      </symbol>
+      <symbol id="i-letter" viewBox="0 0 64 64" overflow="visible">
+        
+        <rect x="10" y="20" width="44" height="32" rx="3" fill="url(#gCream)"/>
+        <path d="M10 23l22 16 22-16" fill="none" stroke="#c9b48a" stroke-width="1.5"/>
+        <path d="M10 20h44L32 36z" fill="#f3e9d2"/>
+        <circle cx="32" cy="38" r="6" fill="url(#gRed)"/><circle cx="32" cy="38" r="3.5" fill="none" stroke="#ffd7dc" stroke-opacity=".6"/>
+      </symbol>
+      <symbol id="i-fire" viewBox="0 0 64 64" overflow="visible">
+        <g stroke="url(#gGold)" stroke-width="2" stroke-linecap="round" fill="none">
+          <path d="M32 32V12M32 32l14-14M32 32h20M32 32l14 14M32 32v20M32 32L18 46M32 32H12M32 32L18 18"/>
+        </g>
+        <g fill="#ffd166"><circle cx="32" cy="10" r="2.2"/><circle cx="48" cy="16" r="2.2"/><circle cx="54" cy="32" r="2.2"/><circle cx="48" cy="48" r="2.2"/><circle cx="32" cy="54" r="2.2"/><circle cx="16" cy="48" r="2.2"/><circle cx="10" cy="32" r="2.2"/><circle cx="16" cy="16" r="2.2"/></g>
+        <g fill="#ff8fab"><circle cx="40" cy="22" r="1.4"/><circle cx="24" cy="42" r="1.4"/><circle cx="42" cy="42" r="1.4"/><circle cx="22" cy="22" r="1.4"/></g>
+        <circle cx="32" cy="32" r="4" fill="#fff6d0"/>
+      </symbol>
+
+      <symbol id="r-love" viewBox="0 0 64 64" overflow="visible">
+        <path d="M32 54S10 40 10 24a11 11 0 0 1 22-3 11 11 0 0 1 22 3c0 16-22 30-22 30z" fill="url(#gRed)"/>
+        <path d="M18 22a7 7 0 0 1 7-6" fill="none" stroke="#ffd7dc" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+        <path d="M50 10l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z" fill="#ffe08a"/>
+      </symbol>
+      <symbol id="r-friend" viewBox="0 0 64 64" overflow="visible">
+        <path d="M10 26h20v20a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6z" fill="url(#gRed)"/><path d="M30 30h4a4 4 0 0 1 0 8h-4" fill="none" stroke="#e9b94b" stroke-width="2.5"/>
+        <path d="M34 22h20v20a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6z" fill="url(#gPine)"/><path d="M34 26h-4a4 4 0 0 0 0 8h4" fill="none" stroke="#e9b94b" stroke-width="2.5"/>
+        <ellipse cx="20" cy="26" rx="10" ry="3" fill="#f3e9d2"/><ellipse cx="44" cy="22" rx="10" ry="3" fill="#f3e9d2"/>
+        <path d="M18 16c0-3 3-3 3-6M44 12c0-3 3-3 3-6" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="r-family" viewBox="0 0 64 64" overflow="visible">
+        <path d="M12 30L32 12l20 18v22H12z" fill="url(#gRed)"/><path d="M8 32L32 10l24 22" fill="none" stroke="#e9b94b" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="26" y="34" width="12" height="18" rx="1" fill="#5a3a1a"/><rect x="16" y="34" width="7" height="8" fill="#ffd166"/><rect x="41" y="34" width="7" height="8" fill="#ffd166"/>
+        <rect x="40" y="14" width="5" height="9" fill="#6e0e1f"/><path d="M12 52h40" stroke="#fff" stroke-opacity=".8" stroke-width="3"/>
+      </symbol>
+      <symbol id="r-special" viewBox="0 0 64 64" overflow="visible">
+        <path d="M32 6l6.5 14.5L54 22l-11.5 10.5L46 48 32 40 18 48l3.5-15.5L10 22l15.5-1.5z" fill="url(#gGold)"/>
+        <path d="M32 14l4 9 9.5 1-7 6.5 2 9.5" fill="none" stroke="#fff6d0" stroke-opacity=".7" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="12" cy="50" r="2" fill="#fff"/><circle cx="54" cy="50" r="1.5" fill="#fff"/><circle cx="50" cy="8" r="1.5" fill="#fff"/>
+      </symbol>
+      <symbol id="r-self" viewBox="0 0 64 64" overflow="visible">
+        <ellipse cx="32" cy="46" rx="14" ry="12" fill="none" stroke="url(#gGold)" stroke-width="3"/>
+        <rect x="26" y="28" width="12" height="20" rx="3" fill="#f3e9d2"/>
+        <path d="M32 10c-5 7-6 10-6 13a6 6 0 0 0 12 0c0-3-1-6-6-13z" fill="#ffb347"/><path d="M32 16c-2 3-2.5 5-2.5 6.5a2.5 2.5 0 0 0 5 0c0-1.5-.5-3.5-2.5-6.5z" fill="#fff6d0"/>
+        <rect x="31" y="24" width="2" height="5" fill="#5a3a1a"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- HERO -->
+  <header class="cz-hero" id="top">
+    <nav class="cz-nav">
+      <a class="cz-brand" href="/"><span class="cz-brand-mark"></span>Christmas Surprise</a>
+      <a class="cz-nav-link" href="/g/demo" target="_blank" rel="noopener">Live demo</a>
+    </nav>
+    <div class="cz-hero-grid">
+      <div class="cz-hero-copy">
+        <p class="cz-eyebrow"><span></span>A gift they open, step by step</p>
+        <h1 class="cz-h1">Wrap a little<br /><em class="cz-script">magic</em> for someone<br /><span class="cz-foil">you love</span></h1>
+        <p class="cz-lead">Your words and photos become an interactive Christmas story: a snow globe to shake, a tree to light, a gift to unwrap and a letter written just for them. Sent as one link.</p>
+        <div class="cz-cta">
+          <a class="cz-btn cz-btn-gold" href="#create" id="cta-create">Create your surprise</a>
+          <a class="cz-btn cz-btn-ghost" href="/g/demo" target="_blank" rel="noopener">See a live demo<i class="cz-arrow"></i></a>
+        </div>
+        <p class="cz-trust">No sign-up · free · ready in two minutes</p>
+      </div>
+
+      <div class="cz-hero-art" aria-hidden="true">
+        <div class="gift-stage" id="gift-stage">
+          <div class="gift-halo"></div>
+          <i class="bauble b1"></i><i class="bauble b2"></i><i class="bauble b3"></i>
+          <div class="gift">
+            <div class="gift-light"></div>
+            <div class="gift-box">
+              <div class="f front"></div><div class="f side"></div><div class="f top"></div>
+              
+            </div>
+            <div class="gift-lid">
+              <div class="f front"></div><div class="f side"></div><div class="f top"></div>
+              
+              <div class="bow"><i class="loop l"></i><i class="loop r"></i><i class="tail l"></i><i class="tail r"></i><i class="knot"></i></div>
+            </div>
+            <div class="gift-tag"><span>for</span><b>you</b></div>
+          </div>
+          <div class="gift-shadow"></div>
+          <div class="gift-sparks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+
+    <section class="cz-journey" aria-label="What they will experience">
+      <p class="cz-journey-title">Their six-step <em>journey</em></p>
+      <ol class="cz-journey-track">
+        <li class="jcard"><span class="jnum">01</span><svg class="jico"><use href="#i-globe"/></svg><b>Shake the snow globe</b><small>Your first line appears in the swirl</small></li>
+        <li class="jcard"><span class="jnum">02</span><svg class="jico"><use href="#i-tree"/></svg><b>Light up the tree</b><small>Three ornaments hide three secrets</small></li>
+        <li class="jcard"><span class="jnum">03</span><svg class="jico"><use href="#i-gift"/></svg><b>Unwrap the gift</b><small>Ribbons fly, the lid lifts</small></li>
+        <li class="jcard"><span class="jnum">04</span><svg class="jico"><use href="#i-photo"/></svg><b>Relive memories</b><small>Your photos as polaroids</small></li>
+        <li class="jcard"><span class="jnum">05</span><svg class="jico"><use href="#i-letter"/></svg><b>Open your letter</b><small>Handwritten, line by line</small></li>
+        <li class="jcard"><span class="jnum">06</span><svg class="jico"><use href="#i-fire"/></svg><b>Fireworks finale</b><small>Your last words in the sky</small></li>
+      </ol>
+    </section>
+    <a class="cz-scroll" href="#create" aria-label="Scroll to the creator"><span></span></a>
+  </header>
+
+  <!-- CREATOR -->
+  <main id="create" class="cz-creator">
+    <div class="cz-creator-head">
+      <p class="cz-eyebrow"><span></span>The workshop</p>
+      <h2 class="cz-h2">Let's <em class="cz-script">wrap</em> yours</h2>
+    </div>
+
+    <div class="cz-studio">
+      <form id="form" class="wiz" novalidate>
+        <!-- progress -->
+        <ol class="wiz-progress" id="progress">
+          <li class="on" data-step="0"><i></i><span>Recipient</span></li>
+          <li data-step="1"><i></i><span>Words</span></li>
+          <li data-step="2"><i></i><span>Memories</span></li>
+          <li data-step="3"><i></i><span>Wrap it</span></li>
+        </ol>
+
+        <div class="wiz-panels" id="panels">
+          <!-- Step 1: Recipient -->
+          <section class="wiz-panel on" data-step="0">
+            <header class="wiz-head"><div><p class="wiz-kicker">Step one</p><h3>Who is this <em>for?</em></h3><p class="wiz-sub">We'll tailor every word and effect to your relationship.</p></div></header>
+            <div class="relations" id="relations">
+              <button type="button" class="rel active" data-rel="love"><svg><use href="#r-love"/></svg><b>My love</b><small>Partner, crush, spouse</small></button>
+              <button type="button" class="rel" data-rel="friend"><svg><use href="#r-friend"/></svg><b>Best friend</b><small>Partner in crime</small></button>
+              <button type="button" class="rel" data-rel="family"><svg><use href="#r-family"/></svg><b>Family</b><small>Parents, siblings, kids</small></button>
+              <button type="button" class="rel" data-rel="special"><svg><use href="#r-special"/></svg><b>Someone special</b><small>Colleague, mentor, friend</small></button>
+              <button type="button" class="rel" data-rel="self"><svg><use href="#r-self"/></svg><b>Just me</b><small>A gift to yourself</small></button>
+            </div>
+            <div class="row">
+              <label class="fl"><input id="to" maxlength="60" placeholder=" " required autocomplete="off" /><span id="to-label">Their name</span></label>
+              <label class="fl" id="from-field"><input id="from" maxlength="60" placeholder=" " autocomplete="off" /><span>Your name</span></label>
+            </div>
+          </section>
+
+          <!-- Step 2: Words -->
+          <section class="wiz-panel" data-step="1">
+            <header class="wiz-head">
+              <div><p class="wiz-kicker">Step two</p><h3>The magic <em>words</em></h3><p class="wiz-sub">We wrote a first draft. Make it yours, or ask for fresh ideas.</p></div>
+              <button type="button" class="chip" id="suggest"><i></i>Fresh ideas</button>
+            </header>
+
+            <div class="group">
+              <p class="group-label"><i class="gn">I</i>Snow globe reveal <small>the very first line they read</small></p>
+              <label class="fl"><textarea id="headline" class="one" rows="1" maxlength="200" placeholder=" "></textarea><span>Opening line</span></label>
+            </div>
+
+            <div class="group">
+              <p class="group-label"><i class="gn">II</i>Three ornaments <small>a secret hidden in each</small></p>
+              <div class="tags">
+                <div class="tag t1"><i class="hole"></i><span class="tag-n">01</span><textarea class="note" rows="2" maxlength="160" placeholder="First secret…"></textarea></div>
+                <div class="tag t2"><i class="hole"></i><span class="tag-n">02</span><textarea class="note" rows="2" maxlength="160" placeholder="Second secret…"></textarea></div>
+                <div class="tag t3"><i class="hole"></i><span class="tag-n">03</span><textarea class="note" rows="2" maxlength="160" placeholder="Third secret…"></textarea></div>
+              </div>
+            </div>
+
+            <div class="group">
+              <p class="group-label"><i class="gn">III</i>Your letter <small id="letter-count"></small></p>
+              <div class="paper">
+                <div class="paper-head"><span id="paper-dear">Dear you,</span><span class="paper-date">Christmas 2026</span></div>
+                <textarea id="letter" rows="8" maxlength="5000" placeholder="Write from the heart…"></textarea>
+                <div class="paper-sign"><span id="paper-from">with love</span><i class="seal"></i></div>
+              </div>
+            </div>
+
+            <div class="group">
+              <p class="group-label"><i class="gn">IV</i>Final words <small>written in the fireworks</small></p>
+              <label class="fl"><textarea id="finale" class="one" rows="1" maxlength="220" placeholder=" "></textarea><span>Last line under the sky</span></label>
+            </div>
+          </section>
+
+          <!-- Step 3: Memories -->
+          <section class="wiz-panel" data-step="2">
+            <header class="wiz-head"><div><p class="wiz-kicker">Step three</p><h3>Pack your <em>memories</em></h3><p class="wiz-sub">Up to 12 photos. They fly out of the gift box as polaroids, each with your caption.</p></div></header>
+            <label class="drop" id="drop">
+              <input type="file" id="files" accept="image/*" multiple hidden />
+              <span class="drop-stack"><i></i><i></i><i></i></span>
+              <b>Drop photos here or tap to choose</b>
+              <small>JPG, PNG or WebP · optimised automatically · <span id="photo-count">0 / 12</span></small>
+            </label>
+            <div class="thumbs" id="thumbs"></div>
+            <p class="hint">No photos? That's fine, the gift will still open with your words.</p>
+          </section>
+
+          <!-- Step 4: Wrap -->
+          <section class="wiz-panel" data-step="3">
+            <header class="wiz-head"><div><p class="wiz-kicker">Step four</p><h3>Ready to <em>wrap?</em></h3><p class="wiz-sub">One last look. Then we tie the ribbon and hand you the link.</p></div></header>
+            <div class="summary" id="summary">
+              <div class="sum-row"><span>For</span><b id="sum-to">—</b></div>
+              <div class="sum-row" id="sum-from-row"><span>From</span><b id="sum-from">—</b></div>
+              <div class="sum-row"><span>Theme</span><b id="sum-rel">My love</b></div>
+              <div class="sum-row"><span>Inside</span><b id="sum-inside">3 secrets · a letter · 0 photos</b></div>
+            </div>
+            <div class="preview-slot" id="preview-slot-mobile"></div>
+            <p class="error" id="error" role="alert"></p>
+            <button class="cz-btn cz-btn-red cz-btn-xl" id="create-btn" type="submit">Wrap my surprise</button>
+          </section>
+        </div>
+
+        <footer class="wiz-foot" id="wiz-foot">
+          <button type="button" class="cz-btn cz-btn-ghost" id="back" hidden><i class="cz-arrow back"></i>Back</button>
+          <span class="wiz-count" id="wiz-count">1 of 4</span>
+          <button type="button" class="cz-btn cz-btn-gold" id="next">Continue<i class="cz-arrow"></i></button>
+        </footer>
+      </form>
+
+      <!-- Live preview (desktop aside) -->
+      <aside class="cz-aside" id="aside">
+        <p class="aside-title">Live preview</p>
+        <div class="preview-slot" id="preview-slot-desktop">
+          <div class="ptag" id="ptag">
+            <i class="ptag-string"></i>
+            <div class="ptag-card">
+              <i class="ptag-hole"></i>
+              <p class="ptag-for">A Christmas surprise for</p>
+              <h4 class="ptag-name" id="p-to">You</h4>
+              <p class="ptag-line" id="p-headline">To the one who makes every day feel like Christmas morning.</p>
+              <div class="ptag-foot"><span id="p-from">with love, Someone</span><svg class="ptag-emb" id="p-emb"><use href="#r-love"/></svg></div>
+            </div>
+          </div>
+        </div>
+        <p class="aside-note">Updates as you type</p>
+      </aside>
+
+      <!-- Result -->
+      <section class="ticket" id="result" hidden>
+        <div class="ticket-main">
+          <p class="ticket-kicker">Sealed with love</p>
+          <h2 class="cz-h2 ticket-h">Your surprise is <em class="cz-script">wrapped</em></h2>
+          <p class="ticket-sub">Send this link to <b id="r-to"></b>. They'll open it step by step, with sound on.</p>
+          <div class="link-box"><input id="link" readonly aria-label="Your link" /><button class="cz-btn cz-btn-gold" id="copy" type="button">Copy link</button></div>
+          <div class="share">
+            <a class="cz-btn cz-btn-ghost" id="open" target="_blank" rel="noopener">Preview it</a>
+            <a class="cz-btn cz-btn-ghost wa" id="wa" target="_blank" rel="noopener">WhatsApp</a>
+            <button class="cz-btn cz-btn-ghost" id="native-share" type="button" hidden>Share…</button>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <svg class="stub-ico"><use href="#i-gift"/></svg>
+          <p class="stub-no">ADMIT ONE</p>
+          <p class="stub-id" id="stub-id"></p>
+          <button class="cz-btn cz-btn-ghost small" id="again" type="button">Make another</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="cz-foot">Made with warmth, a little snow and far too much hot chocolate · Christmas Surprise</footer>
+
+  <!-- Wrapping overlay -->
+  <div class="wrapping" id="wrapping" aria-live="polite">
+    <div class="wrap-scene">
+      <div class="wbox">
+        <div class="wbox-body"></div>
+        <div class="wbox-lid"></div>
+        <div class="wrib v"></div>
+        <div class="wrib h"></div>
+        <div class="wbow"><i class="loop l"></i><i class="loop r"></i><i class="tail l"></i><i class="tail r"></i><i class="knot"></i></div>
+      </div>
+      <p class="wrap-text" id="wrap-text">Folding the paper…</p>
+    </div>
+  </div>
+
+  <canvas id="fx"></canvas>
+  <div class="toast" id="toast"></div>
+  <script src="/js/audio.js"></script>
+  <script src="/js/fx.js"></script>
+  <script src="/js/create.js"></script>
+</body>
+</html>
